@@ -1,0 +1,377 @@
+/* --- CSS Variables & Reset --- */
+:root {
+    --primary-green: #2e7d32; /* Authoritative Forest Green */
+    --accent-green: #43a047;
+    --bg-light: #f8f9fa;
+    --text-dark: #2c3e50;
+    --text-muted: #6c757d;
+    --border-color: #e9ecef;
+    --sidebar-width: 420px;
+    --header-height: 64px;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+}
+
+/* --- Header Styling --- */
+.navbar {
+    height: var(--header-height);
+    background: white;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    box-shadow: var(--shadow-sm);
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primary-green);
+}
+
+.tagline {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* --- Main Split Layout --- */
+.main-container {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* --- Sidebar (Left Panel) --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background: white;
+    border-right: 1px solid var(--border-color);
+    padding: 1.5rem 2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* --- NEW: Three-Tier Location Inputs --- */
+.location-inputs {
+    background: #f1f8e9; /* Very light green background for the grouping */
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 1px solid #c5e1a5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.location-inputs label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-green);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.location-inputs select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.location-inputs select:focus {
+    border-color: var(--accent-green);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.15);
+}
+
+.location-inputs select:disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+    color: var(--text-muted);
+}
+
+/* --- Upload Zone & Content --- */
+.panel-header h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-dark);
+}
+
+.panel-header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.upload-zone {
+    border: 2px dashed var(--border-color);
+    background: #fafafa;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-zone:hover {
+    border-color: var(--accent-green);
+    background: #f1f8e9;
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* --- Buttons --- */
+#processBtn {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s;
+}
+
+#processBtn:hover {
+    background: var(--accent-green);
+}
+
+#processBtn:active {
+    transform: scale(0.98);
+}
+
+#processBtn:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.mahabhulekh-btn {
+    width: 100%;
+    background: #e67e22; /* Orange to distinguish from Digitization */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.3s ease;
+}
+
+.mahabhulekh-btn:hover {
+    background: #d35400;
+}
+
+/* --- Results & AI Reasoning --- */
+.results-box {
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-green);
+    box-shadow: var(--shadow-sm);
+}
+
+.results-box h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: var(--primary-green);
+}
+
+#aiReasoningContent {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+    white-space: pre-wrap;
+}
+
+/* --- Map Container --- */
+.map-container {
+    flex: 1;
+    position: relative;
+    background-color: #e5e5f7; /* Background pattern for empty map */
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    background-color: #ddd;
+}
+
+.map-overlay-label {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 1px solid var(--border-color);
+}
+
+/* --- Utilities & Loading --- */
+.hidden {
+    display: none !important;
+}
+
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border-left-color: var(--primary-green);
+    animation: spin 1s linear infinite;
+    margin: 1.5rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#loadingSpinner {
+    text-align: center;
+    padding: 1rem;
+}
+
+#loadingSpinner p {
+    font-size: 0.9rem;
+    color: var(--primary-green);
+    font-weight: 600;
+}
+/* --- Location Selection Hierarchy --- */
+
+.location-inputs {
+    background: #f1f8e9; /* Very light green wash to group these inputs */
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 1px solid #c5e1a5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.location-inputs label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-green);
+    display: block;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.location-inputs select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: white;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    appearance: none; /* Removes default arrow for custom styling if desired */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+.location-inputs select:focus {
+    border-color: var(--accent-green);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.15);
+}
+
+.location-inputs select:disabled {
+    background-color: #e9ecef;
+    border-color: var(--border-color);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.7;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* Optional: Add a small hover effect for enabled selects */
+.location-inputs select:not(:disabled):hover {
+    border-color: var(--accent-green);
+}
+/* Floating Stats Overlay */
+.map-stats-overlay {
+    position: absolute;
+    bottom: 30px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--primary-green);
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    z-index: 5;
+    transition: opacity 0.3s ease;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--primary-green);
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.stat-separator {
+    width: 1px;
+    height: 30px;
+    background: #cbd5e0;
+}
+
+/* Ensure the map container is relative for positioning */
+.map-container {
+    position: relative;
+    flex: 1;
+}

@@ -1,0 +1,37 @@
+{
+  "Pune": {
+    "Haveli": ["Narhe", "Akurdi", "Khadakwasla", "Uruli Kanchan", "Wagholi","Dhayari"],
+    "Ambegaon": ["Ghodegaon", "Manchar", "Ambegaon Gavthan", "Bhimashankar"],
+    "Maval": ["Lonavala", "Khandala", "Karla", "Malavli"],
+    "Khed": ["Chakan", "Rajgurunagar", "Alandi", "Khed Town"]
+  },
+  "Nashik": {
+    "Igatpuri": ["Tringalwadi", "Take Ghoti", "Zarwad", "Kalsubai Peak Area"],
+    "Trimbak": ["Velunje", "Pahine", "Trimbakeshwar", "Harsul"],
+    "Niphad": ["Lasalgaon", "Pimpalgaon", "Niphad Town"],
+    "Sinnar": ["Sinnar City", "Musalgaon", "Wavi"]
+  },
+  "Nanded": {
+    "Nanded": ["Wadi", "Taroda", "Nanded City", "Asarjan", "Vajirabad", "Sangavi"],
+    "Dharmabad": ["Balapur", "Dharmabad Town", "Jarari", "Pangri", "Ratoli", "Bolar","Babali","Patoda"],
+    "Ardhapur": ["Ardhapur Town", "Loni", "Pardi", "Kamari", "Degaon"],
+    "Mudkhed": ["Mudkhed Town", "Barad", "Mugal", "Chikhali"],
+    "Bhokar": ["Bhokar Town", "Pardi", "Sondegaon", "Matul"],
+    "Deglur": ["Deglur City", "Karadkhed", "Hanegaon", "Maneek Nagar"],
+    "Kinwat": ["Kinwat Town", "Mandvi", "Islapur", "Bodadi"],
+    "Hadgaon": ["Hadgaon Town", "Tamsa", "Pimparkhed", "Pingali"],
+    "Kandhar": ["Kandhar Town", "Barul", "Kurula", "Gogadari"]
+  },
+  "Dharashiv": {
+    "Dharashiv": ["Yedshi", "Dhoki", "Dharashiv Town", "Ter"],
+    "Tuljapur": ["Tuljapur City", "Naldurg", "Tamalwadi", "Sindphal"],
+    "Umarga": ["Umarga Town", "Murum", "Yenegur","Balaji Nagar"],
+    "Lohara": ["Lohara Town", "Sasti", "Makni"]
+  },
+  "Chhatrapati Sambhaji Nagar": {
+    "Chhatrapati Sambhaji Nagar": ["Waluj", "Chikalthana", "Harsul", "Padegaon"],
+    "Paithan": ["Paithan Town", "Bidkin", "Mudhalwadi", "Dhupkhed"],
+    "Gangapur": ["Gangapur Town", "Lasur Station", "Bhendala"],
+    "Vaijapur": ["Vaijapur City", "Rotegaon", "Parsoda"]
+  }
+}

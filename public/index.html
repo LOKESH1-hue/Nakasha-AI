@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAKASHA AI | Digital Forest Rights Mapper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+    <circle cx="12" cy="10" r="3" fill="#43a047"></circle>
+    <line x1="12" y1="2" x2="12" y2="4"></line>
+    <line x1="12" y1="16" x2="12" y2="18"></line>
+</svg>
+            <span>NAKASHA AI</span>
+        </div>
+        <div class="tagline">Bridging Ancestral Lands with Digital Rights</div>
+    </header>
+
+    <main class="main-container">
+        
+        <section class="sidebar">
+            <label>Select District:</label>
+<select id="districtSelect" onchange="updateTalukas(this.value)">
+    <option value="">--Choose District--</option>
+    <option value="Pune">Pune</option>
+    <option value="Nashik">Nashik</option>
+    <option value="Nanded">Nanded</option>
+    <option value="Dharashiv">Dharashiv</option>
+    <option value="Chhatrapati Sambhaji Nagar">Chhatrapati Sambhaji Nagar</option>
+</select>
+
+<label>Select Taluka:</label>
+<select id="talukaSelect" onchange="updateVillages(this.value)" disabled>
+    <option value="">--Choose Taluka--</option>
+</select>
+
+<label>Select Village:</label>
+<select id="villageSelect" disabled>
+    <option value="">--Choose Village--</option>
+</select>
+</div>
+            <div class="panel-header">
+                <h2>1. Upload Hand-Drawn Map</h2>
+                <p>Upload a clear photo of the tribal land sketch.</p>
+            </div>
+
+            <div class="upload-zone" onclick="document.getElementById('mapUpload').click()">
+                <input type="file" id="mapUpload" accept="image/*" hidden>
+                <div class="upload-icon">📁</div>
+                <p id="fileName">Click to select file...</p>
+            </div>
+
+            <button id="processBtn" onclick="processMap()">
+                Using Gemini Vision to Digitize
+            </button>
+
+            <div id="loadingSpinner" class="hidden">
+                <div class="spinner"></div>
+                <p>Gemini AI is analyzing boundaries and landmarks...</p>
+            </div>
+
+            <div id="aiResults" class="results-box hidden">
+                <h3>🤖 AI Reasoning & Analysis</h3>
+                <div id="aiReasoningContent"></div>
+            </div>
+            <div class="legal-links">
+    <h3>📄 Land Record Resources</h3>
+    <p>Access your 7/12 extract (Satbara Utara):</p>
+    <button id="mahabhulekhBtn" class="mahabhulekh-btn">
+        Open Mahabhulekh Portal
+    </button>
+</div>
+
+        </section>
+
+        <section class="map-container">
+            <div id="map"></div>
+            <div class="map-overlay-label">Satellite View: Maharashtra  Region</div>
+            <div class="map-container">
+    <div id="map"></div>
+    
+    <div id="areaResults" class="map-stats-overlay hidden">
+        <div class="stat-item">
+            <span class="stat-label">HECTARES</span>
+            <span id="hectaresVal" class="stat-value">0.000</span>
+        </div>
+        <div class="stat-separator"></div>
+        <div class="stat-item">
+            <span class="stat-label">ACRES</span>
+            <span id="acresVal" class="stat-value">0.000</span>
+        </div>
+    </div>
+    
+    <div class="map-overlay-label">Satellite View: Maharashtra Forest Region</div>
+</div>
+        </section>
+
+
+    </main>
+
+    <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB-Vd1aPioKxmg9OrHsMw2DYmXeNPg9BRE&libraries=geometry,drawing&callback=initMap"></script>
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
